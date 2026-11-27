@@ -1,5 +1,13 @@
 # Current Task
 
+## Active request: pull and resolve merge conflicts (2026-11-06)
+- Preserve local work and the existing stash; fetch/pull `origin/main`.
+- Resolve the interrupted stash application, retaining newer report results and
+  equations plus compatible local LaTeX fixes. Preserve both task histories below.
+- Rebuild the merged report PDF and verify Git has no unmerged paths.
+- Original conflicted files backed up outside the repository in
+  `C:/Users/Admin/AppData/Local/Temp/opencode/rendezvous-merge-20261106-101402/`.
+
 ## Current reported dataset excludes the trivial proximity case
 At the user's request, removed the 100 m starting-offset scenario from the
 current validation configuration, results CSV/JSON, numerical-check records,
@@ -92,6 +100,13 @@ before starting any further process.
 - Stopped previous moving-Sun sweep at 75 completed trials; its outputs are preserved
   and its status is superseded. Never combine its rows with this new run.
 - Earlier no-rerun wording below describes the historical model only.
+## Historical request: repair LaTeX compilation (2026-11-02)
+- Scope: fix compilation and formatting syntax in `report_outline.tex`, preserving
+  the user's prose and model; rebuild `report_outline.pdf` with `pdflatex`.
+- Known blockers: trailing title line break, undefined `\abs`, nested display
+  environments, math-mode dollar signs, and unpaired `\center`.
+- Validation: two successful compiler passes and a check for unresolved references
+  or LaTeX errors. `latexmk` is unavailable because its Perl dependency is missing.
 
 ## Goal
 Validate the completed weight sweep's returned weights on different initial
