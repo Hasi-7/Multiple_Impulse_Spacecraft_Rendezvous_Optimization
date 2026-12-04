@@ -22,23 +22,37 @@
 \maketitle
 
 \begin{abstract}
-\prompt{Write this last. In one paragraph, state the rendezvous problem,
-the model and search method used, the main quantitative result, and the
-most important conclusion or limitation. Leave results unspecified until
-you have verified them.}
+This project investigated whether a spacecraft could rendezvous with an
+uncontrolled target in Earth orbit using two instantaneous burns. An
+Earth-only planar simulator was extended to three dimensions with gravity
+from Earth, the Moon, the Sun, and Jupiter, with the Sun fixed at the
+origin. Differential evolution searched for the timing and magnitudes of
+burns along or opposite the chaser's Earth-relative velocity over a
+one-hour mission. The objective penalized final separation, final relative speed,
+and total $\Delta v$. Four weight sets selected from a 1312-trial sweep
+were tested on seven new initial states. Only the overall-selected weights
+met both rendezvous thresholds (1 km and $1\ \mathrm{m\,s^{-1}}$), in
+the 1 km and 10 km along-track cases, both of which failed when coasting.
+The 1 km case used $6.30\ \mathrm{m\,s^{-1}}$ of total $\Delta v$ and
+finished 74.6 m from the target at a relative speed of
+$0.039\ \mathrm{m\,s^{-1}}$ in the tightest numerical check. Tighter
+integration tolerances did not change which cases passed. The results show
+that two burns can be sufficient for some along-track configurations under
+the tested conditions; neither the other five new cases nor the original
+weight-selection case met both thresholds.
 \end{abstract}
 
 \section{Introduction and Aim}
 \subsection{Spacecraft Trajectory Optimization Problem}
 This problem discusses how a spacecraft in a distnct orbit from another object in an orbit can rendezvous at a specific location in space at a particular time
 with the same velocity while minimizing the amount of fuel usage. For this specific project, we will be focusing on 2 spacecrafts in orbit around Earth where one
-is defined as the \textit{chaser} spacecraft and the other is the \textit{target} spacecraft. % Requires a citation for the project outline provided by Mingde intext here
+is defined as the \textit{chaser} spacecraft and the other is the \textit{target} spacecraft~\cite{project-proposal}.
 
-\subsection{Project Aim and Research Question} % This section as a whole should be cited with Mingde's project outline as he is the one who defined these things for me
-This leads us to the question that I aim to work around:
+\subsection{Project Aim and Research Question}
+The original project proposal asks~\cite{project-proposal}:
 \begin{center}
 How can a spacecraft use a small number of engine burns to rendezvous with another spacecraft orbiting Earth?
-\end{center} % This needs a citation for the project outline provided by Mingde
+\end{center}
 Thus, the aim of this project that follows is to develop a simulator for orbital rendezvous missions. I will begin with a simplified model in 2 dimenions
 and only considering the Earth as the only relevant gravitational body. I will look to minimize the following 2 errors:
 
@@ -54,8 +68,11 @@ J_v = \abs{v_c(T) - v_t(T)}^2
 \label{eq:velocity_error}
 \end{equation}
 
-In addition to position and velocity error, I will be taking into account fuel usage with the assumption that fuel usage is directly proportional to the change in velocity
-in the $x$, $y$, and $z$ directions. These three will be combined into the following cost function:
+Following the proposal, I combine the position and velocity errors with
+the sum of the burn magnitudes, or total $\Delta v$, in the following cost
+function~\cite{project-proposal}. Total $\Delta v$ serves as a proxy for
+propellant use; the ideal rocket equation also depends on exhaust velocity
+and spacecraft mass ratio~\cite{nasa-rocket-equation}.
 
 \begin{equation}
 J = \omega_{r}J_{r} + \omega_{v}J_{v} + \omega_{\Delta v}\sum_{i} \abs{\Delta v_i}
@@ -72,7 +89,7 @@ To begin, the following assumptions will be used for the 2 dimensional model
   \item Planar motion in an Earth-centred inertial Cartesian frame.
   \item Central gravity with constant gravitational parameter $\mu$.
   \item An uncontrolled target and a chaser with instantaneous burns.
-  \item Fuel usage is directly proportional to change in velocity of a burn.
+  \item Total $\Delta v$ is used as a proxy for propellant use.
 \end{itemize}
 For each spacecraft, position is defined as $\mathbf r=\begin{bmatrix} x \\ y \end{bmatrix}$ and velocity is defined as $\mathbf v=\begin{bmatrix} v_x \\ v_y \end{bmatrix}$:
 \begin{equation}
@@ -81,12 +98,13 @@ For each spacecraft, position is defined as $\mathbf r=\begin{bmatrix} x \\ y \e
   \label{eq:ODE}
 \end{equation}
 Equation~\eqref{eq:ODE} defines the ODE that the spacecraft states will be modelled after, with $\mu$ defined as the gravitational parameter and for the 2 dimensional model
-is the gravitational parameter of Earth:
+is the gravitational parameter of Earth~\cite{project-proposal}:
 \begin{align*}
   \mu&=GM\\
   \mu&=3.986\times10^{14}
 \end{align*}
-At burn time $t_i$, position is continuous and velocity changes according to
+In the proposal's impulsive burn model~\cite{project-proposal}, position
+is continuous at burn time $t_i$ and velocity changes according to
 \begin{equation}
   \mathbf v(t_i^+)=\mathbf v(t_i^-)+\Delta\mathbf v_i.
   \label{eq:instantaneous_burns}
@@ -106,12 +124,6 @@ For the three-dimensional model, the assumptions are extended as follows:
         gravitational attraction.
         Spacecraft masses are negligible, and other gravitational bodies
         and non-gravitational forces are neglected.
-  \item An uncontrolled target and a chaser with instantaneous burns.
-        Position remains continuous across each burn, while velocity
-        changes instantaneously.
-  \item Total impulse magnitude,
-        $\sum_i \|\Delta\mathbf v_i\|$,
-        is used as a proxy for propellant consumption and is part of the third term for Equation~\ref{eq:cost_function}, the cost function.
 \end{itemize}
 \subsection{Scenario and definition of success}
 We can begin with defining the initial state of a spacecraft using the position and velocity vectors in 2 dimensions as follows:
@@ -168,7 +180,8 @@ Final docking and approach are not within the scope of the project so this is su
 \subsection{Trajectory propagation}
 To begin, I use Python to calculate how the initial states of both spacecrafts
 change over time. The equations of motion are solved using the
-\texttt{solve\_ivp} function from SciPy, with the \texttt{DOP853} method.
+\texttt{solve\_ivp} function from SciPy, with the \texttt{DOP853}
+method~\cite{scipy-solve-ivp}.
 This method adjusts the size of its time steps as the trajectory is
 calculated. For both models, I set the relative tolerance to $10^{-6}$
 and leave the absolute tolerance at its default value of $10^{-6}$.
@@ -200,8 +213,11 @@ calculated in separate intervals.
 \subsubsection{Three-dimensional model with multiple gravitational bodies}
 For the 3 dimensional model, the initial spacecraft states contain six
 values, $[x,y,z,v_x,v_y,v_z]$. I first obtain the initial states of Earth,
-the Moon and Jupiter from JPL Horizons, using the default starting epoch
-of 27 October 2026 at 12:00:00 UTC. These values are converted
+the Moon and Jupiter from the JPL Horizons API~\cite{jpl-horizons}, using
+the default starting epoch of 27 October 2026 at 12:00:00 UTC. I use
+Python's \texttt{datetime} module to interpret the UTC date and obtain
+the timestamp used to calculate the Julian date for the
+request~\cite{python-datetime}. The returned states are converted
 from kilometres and kilometres per second to SI
 units. The Sun is fixed at the origin with zero velocity throughout
 the simulation.
@@ -289,7 +305,8 @@ when the states and burns are expressed in SI units. In the
 running the program, allowing different choices to be tested.
 
 To search for a burn sequence, I use SciPy's
-\texttt{differential\_evolution} function. This method starts with a
+\texttt{differential\_evolution} function~\cite{scipy-differential-evolution}.
+This method starts with a
 population of candidate sequences, generates new candidates by
 combining and changing their parameter values, and keeps candidates
 with lower costs. For $N$ burns, there are $2N$ parameters to search.
@@ -313,7 +330,8 @@ these include the \texttt{best1bin} strategy, a population size of
 $15(2N)=30N$, and a maximum of 1000 generations. The search can stop
 earlier when the spread of population costs meets the default
 convergence tolerance of 0.01, with zero absolute tolerance. A final
-local polishing step is enabled by default. The returned sequence is
+local polishing step is enabled by default~\cite{scipy-differential-evolution}.
+The returned sequence is
 therefore the best sequence found by this search, rather than a
 guaranteed global minimum. The previously defined final separation
 and velocity criteria must still be checked separately; they are not
@@ -449,7 +467,8 @@ values being measured for cost have the same impact.
 
 I selected four weight tuples from the sweep: the lowest comparison
 score overall, the lowest comparison score from the first 1000 comparisons, the
-lowest final position error, and the lowest final velocity error.
+lowest final position error (position-prioritized), and the lowest final
+velocity error (velocity-prioritized).
 These weights were saved before testing the additional initial states.
 Table~\ref{tab:selected_weights} lists the selected values and their
 subsequent validation results.
@@ -465,8 +484,8 @@ Selection & $\omega_r$ & $\omega_v$ & $\omega_{\Delta v}$ & Passes\\
 \midrule
 Overall (All 1312) & 0.0075 & 5000 & 2.5 & 2/7\\
 First 1000 & 0.001 & 10000 & 10 & 0/7\\
-Position & 1 & 0.1 & 1 & 0/7\\
-Velocity & 0.005 & 75000 & 2.5 & 0/7\\
+Position-prioritized & 1 & 0.1 & 1 & 0/7\\
+Velocity-prioritized & 0.005 & 75000 & 2.5 & 0/7\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -496,8 +515,8 @@ Selection & Final separation (km) & Relative speed (m/s) & Total $\Delta v$ (m/s
 \midrule
 Overall (1312) & 563.50 & 134.36 & 1885.00\\
 First 1000 & 563.77 & 133.95 & 1898.36\\
-Position & 563.39 & 390.53 & 1222.83\\
-Velocity & 564.49 & 133.90 & 1662.79\\
+Position-prioritized & 563.39 & 390.53 & 1222.83\\
+Velocity-prioritized & 564.49 & 133.90 & 1662.79\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -595,10 +614,10 @@ dotted lines show the project success thresholds.}
 \end{figure}
 
 Across the seven new states, the best weights from the initial 1000
-combinations, the position selection and the velocity selection all
-failed to meet the rendezvous criterion. As an
-example of the difference between matching position and achieving
-rendezvous, the position selection finished the 1 km case with a
+combinations and both the position-prioritized and velocity-prioritized
+weights failed to meet the rendezvous criterion. As an example of the
+difference between matching position and achieving rendezvous, the
+sequence using the position-prioritized weights finished the 1 km case with a
 reported separation of 0.188 m but a relative speed of
 $11.829\ \mathrm{m\,s^{-1}}$. It therefore failed the velocity criterion.
 All measurements in this section are from the saved production runs;
@@ -610,37 +629,195 @@ success probability.
 \clearpage
 
 \section{Discussion}
-\prompt{Explain what the results mean, connecting trajectory changes to
-the physics rather than simply describing plots.}
-\begin{itemize}
-  \item Why did the chosen burn sequence improve the rendezvous attempt?
-  \item How did timing and velocity changes affect relative motion?
-  \item What trade-offs are supported by the experiments?
-  \item Were remaining errors associated with numerical accuracy, search
-        limits, burn restrictions, or objective weighting? Distinguish
-        evidence from possible explanations.
-  \item What do the simplified dynamics omit, and how does that limit
-        conclusions about a real mission?
-\end{itemize}
-\prompt{Use ``best solution found within the tested search'' unless you
-have evidence of global optimality. Avoid general conclusions about burn
-count or fuel savings from a single case.}
+\subsection{Burn Timing and Magnitude}
+The results show how two timed burns can change the chaser's motion enough
+to bring it close to the target with a small velocity difference at the end
+of the simulation. In both successful along-track cases, the optimizer
+selected a prograde burn followed by a retrograde burn. In the 1 km case,
+the first burn increased the chaser's Earth-relative speed by approximately
+$3.13\ \mathrm{m\,s^{-1}}$ at 60 s, and the second decreased it by
+approximately $3.17\ \mathrm{m\,s^{-1}}$ at 217 s. Although the signed
+magnitudes were nearly equal and opposite, the chaser followed a different
+trajectory between the two burns. Changing a spacecraft's speed changes
+its orbital energy and therefore the orbit it follows~\cite{nasa-orbital-mechanics}.
+By the time the second burn was applied,
+the chaser's position and direction of motion had already changed significantly. The
+timing of the burns therefore mattered as well as their magnitudes. In
+this case, the burns reduced the final separation from 2568 m when coasting
+to 16.0 m in the original simulation, and the final relative speed from
+$2.011$ to $0.037\ \mathrm{m\,s^{-1}}$.
+
+\subsection{Weight Selection}
+The comparison between weight selections shows why both final position
+and final velocity must be considered. In the 1 km case, the
+position-prioritized weights produced a final separation of only 0.188 m,
+but the spacecraft still had a relative speed of
+$11.829\ \mathrm{m\,s^{-1}}$. The velocity-prioritized weights reduced the
+relative speed to $0.021\ \mathrm{m\,s^{-1}}$, but the spacecraft were
+still approximately 1.34 km apart. Neither sequence met both criteria.
+The overall-selected weights were the only set to achieve rendezvous in
+any of the seven new cases. They required a total $\Delta v$ of
+$6.30\ \mathrm{m\,s^{-1}}$ in the 1 km case and
+$101.50\ \mathrm{m\,s^{-1}}$ in the 10 km case. The latter also began
+with a velocity mismatch, so the difference in $\Delta v$ cannot be
+attributed to starting separation alone.
+
+The unsuccessful cases show where the method was less effective. In the
+cross-track case, the final separation with the overall-selected weights
+was about 13.64 km, almost the same as when coasting. Since the burns
+acted along or opposite the chaser's Earth-relative velocity, the
+optimizer could not independently direct an impulse out of the orbital
+plane. This restriction may help explain the small improvement in
+separation. In the original selection case, none of the 1312 weight
+combinations met the rendezvous criterion. The overall-selected sequence
+came within 24.38 km of the target during the simulation but finished
+about 563.50 km away, illustrating why the closest approach is not the
+same as rendezvous at the specified final time. Because the experiments
+used two burns, a fixed one-hour duration, and one optimizer seed, they
+do not establish whether a different search or less restrictive burn
+model would have found a successful sequence.
+
+\subsection{Simulator Accuracy}
+The numerical checks support the classification of the two successful
+cases. Replaying the 32 saved burn sequences with stricter integration
+tolerances did not change which attempts passed. However, the calculated
+final separation in the 1 km case changed from 16.0 m to 74.6 m in the
+most strict check. This makes the conclusion that the case met the 1 km
+threshold more reliable than the exact separation reported by the
+original simulation. The replays tested the propagation of fixed burn
+sequences, so they do not show whether the optimizer would find the same
+solutions with different settings. The results also apply to the
+simplified model: burns were instantaneous, total $\Delta v$ was used as
+a proxy for propellant use, and collision avoidance and docking were
+outside the scope of the simulations.
 
 \section{Conclusion and Future Work}
-\prompt{Answer the central question directly. Summarize the strongest
-quantitative finding, the main physical insight, and the principal
-limitation. Suggest one or two specific next steps justified by the results.}
+This project developed a simulator that searches for timed engine burns
+to bring a chaser spacecraft close to a target while also reducing their
+relative velocity. In the three-dimensional model, two burns were
+sufficient to meet the rendezvous criterion in the 1 km and 10 km
+along-track cases, both of which failed without burns. The 1 km case used
+a total $\Delta v$ of $6.30\ \mathrm{m\,s^{-1}}$ and finished 74.6 m from
+the target with a relative speed of $0.039\ \mathrm{m\,s^{-1}}$ in the
+tightest numerical check. The other five new cases did not meet both
+thresholds, so the results demonstrate that two burns can be sufficient
+in some initial configurations without establishing that two is the
+minimum or that the method works across a wider range of orbits. A useful
+next step would be to repeat the same cases with independently selectable
+burn directions while keeping the burn count and mission duration fixed.
+Repeating both versions with several optimizer seeds would help determine
+how consistently each finds a successful sequence. Additionally, it would be
+beneficial to employ GPU acceleration, so that the search area can be increased
+with higher accuracy settings to potentially improve on the 5 failed cases. Once the 5 failed cases
+are resolved, it would be interesting to look into applying this on longer mission simulations involving
+the moon and Mars, with spacecrafts using multiple stages of propulsion.
 
-\section*{References}
-\prompt{Cite the project brief, any external theory used, numerical-method
-documentation, and any adapted code. Add bibliographic entries as you write.}
+\begin{thebibliography}{9}
+
+\bibitem{project-proposal}
+Mingde Yin. \emph{Simplified Multiple-Impulse Spacecraft Rendezvous Optimization}.
+Unpublished mini-project outline, Summer 2026.
+
+\bibitem{nasa-rocket-equation}
+NASA Glenn Research Center.
+\href{https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/}
+{``Ideal Rocket Equation.''}
+\emph{Beginner's Guide to Aeronautics}.
+
+\bibitem{scipy-solve-ivp}
+SciPy Developers.
+\href{https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.integrate.solve_ivp.html}
+{\texttt{scipy.integrate.solve\_ivp}.}
+\emph{SciPy 1.17 Reference Manual}.
+
+\bibitem{jpl-horizons}
+NASA Jet Propulsion Laboratory, Solar System Dynamics Group.
+\href{https://ssd-api.jpl.nasa.gov/doc/horizons.html}{``Horizons API.''}
+Version 1.3, June 2025.
+
+\bibitem{python-datetime}
+Python Software Foundation.
+\href{https://docs.python.org/3/library/datetime.html}
+{\texttt{datetime} --- Basic date and time types.}
+\emph{Python Standard Library Documentation}.
+
+\bibitem{scipy-differential-evolution}
+SciPy Developers.
+\href{https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.optimize.differential_evolution.html}
+{\texttt{scipy.optimize.differential\_evolution}.}
+\emph{SciPy 1.17 Reference Manual}.
+
+\bibitem{nasa-orbital-mechanics}
+NASA.
+\href{https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/}
+{``Chapter 3: Gravity \& Mechanics,'' page 4.}
+\emph{Basics of Space Flight}.
+
+\end{thebibliography}
 
 \appendix
 \section{Reproducibility Details}
-\prompt{Record the script/version used, software dependencies, exact initial
-states, solver and optimizer settings, seeds, objective weights, and final
-burn sequence. Include supporting checks or additional plots here when
-they would interrupt the main argument.}
+\subsection{Software and model version}
+The planar model is implemented in
+\path{Rendezvous_2_spacecrafts_orbit_Earth.py}. In three dimensions,
+\path{Multiple_Gravitational_Objects.py} implements the spacecraft model,
+and \path{celestial_body_simulator.py} implements the gravitational-body
+model. The experiments use Python
+with NumPy, SciPy, Matplotlib, and Requests. The optimizer version reported
+in Section 3 is SciPy 1.17.1. The versions available in the environment
+used to check this appendix were Python 3.14.0, NumPy 2.4.3, SciPy 1.17.1,
+Matplotlib 3.10.8, and Requests 2.32.5.
+
+\subsection{Saved inputs and results}
+The production sweep is stored under
+\path{outputs/weight_sweep_fixed_sun_20261029_144240/}.
+Its \path{configuration.json} records the exact original spacecraft
+states, initial gravitational-body vectors, and sweep settings;
+\path{results.csv} contains all 1312 trials.
+The retained validation batch is stored under
+\path{outputs/weight_validation_fixed_sun_20261029_144240/}.
+Its \path{configuration.json} records the full-precision initial states
+and four frozen weight tuples. Its \path{results.json} records the
+32 powered trials and eight no-burn controls, including the burn times
+and signed magnitudes for every powered trial. Appendix~\ref{app:validation_data}
+provides readable tables of those inputs, schedules, and results.
+
+The production experiment used DOP853 with relative and absolute
+tolerances of $10^{-6}$, a 3600 s mission, and two burns bounded to
+$\pm1000\ \mathrm{m\,s^{-1}}$ each. Burn times had to be strictly
+increasing and lie between 60 and 3540 s. Differential evolution used
+seed 42 for each search, the \texttt{best1bin} strategy, a population of
+60, and at most 1000 generations with polishing enabled. Trajectory
+outputs used 1000 samples per powered interval and 3000 for each
+no-burn control.
+
+\subsection{Reproducing the sweep, validation, and figures}
+Run the following commands from the repository root. The sweep
+command takes the saved body vectors as input, so it does not need to
+query JPL Horizons again. The output directories are separate from the
+saved production results and must not already exist.
+\begin{quote}
+\ttfamily\small
+python weight\_sweep.py\\
+\hspace*{1em}\mbox{-{}-initial-states-from}\\
+\hspace*{2em}\path{outputs/weight_sweep_fixed_sun_20261029_144240/configuration.json}\\
+\hspace*{1em}\mbox{-{}-output} outputs/reproduced\_sweep
+
+\smallskip
+python validate\_sweep\_weights.py\\
+\hspace*{1em}\mbox{-{}-source} outputs/reproduced\_sweep
+\mbox{-{}-output} outputs/reproduced\_validation
+\end{quote}
+The indented lines continue the command above them; enter each command
+on a single line. To reproduce the checks and figures directly from the
+saved validation batch without running a new optimization, run
+\path{verify_report_results.py} with Python. It writes the planar
+circular-orbit check and the three-dimensional replays to
+\path{report_checks.json} and regenerates the validation comparison and
+1 km time-history plots. The scripts
+\path{plot_successful_trajectories.py} and
+\path{build_validation_appendix.py} likewise read the saved batch to
+regenerate the successful trajectory plots and Appendix~\ref{app:validation_data}.
 
 \subsection{Settings for the numerical accuracy checks}
 Table~\ref{tab:tolerance_settings} lists the solver tolerances used for
@@ -714,11 +891,11 @@ Sun's position and velocity remain exactly zero at every output.
 The relative difference between the initial and final total energy
 must be less than $10^{-6}$. This energy includes the moving bodies'
 kinetic energy and the gravitational potential energy of the model.
-Total momentum conservation is not required, since the Sun is
-physically held fixed.
+Total momentum conservation is cannot be met, due to the assumption of
+holding the Sun at the center with 0 velocity.
 
 The initial-state reader is tested using controlled sample responses
-in the format returned by JPL Horizons. The six position and velocity
+in the format returned by JPL Horizons~\cite{jpl-horizons}. The six position and velocity
 entries must be extracted correctly and multiplied by 1000 to convert
 to SI units. A response with no state vector must be rejected. These
 checks test the reader, not the accuracy of the Horizons data.

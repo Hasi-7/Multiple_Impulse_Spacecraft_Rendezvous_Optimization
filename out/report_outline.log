@@ -1,9 +1,13 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.19)  31 OCT 2026 00:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.19)  3 DEC 2026 23:17
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
-**./report_outline.tex
-(report_outline.tex
+**d:/Hasnain/Personal/dev/Simplified_Multiple_Impulse_Spacecraft_Rendezvous_Opt
+imization/report_outline.tex
+
+(d:/Hasnain/Personal/dev/Simplified_Multiple_Impulse_Spacecraft_Rendezvous_Opti
+mization/report_outline.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (D:\Hasnain\AppData\Local\Programs\MikTeX\tex/latex/base\article.cls
@@ -312,7 +316,7 @@ def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count316
 )
-(D:\Hasnain\Personal\dev\Simplified_Multiple_Impulse_Spacecraft_Rendezvous_Opti
+(d:/Hasnain\Personal\dev\Simplified_Multiple_Impulse_Spacecraft_Rendezvous_Opti
 mization\out\report_outline.aux)
 \openout1 = `report_outline.aux'.
 
@@ -394,9 +398,9 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 Package hyperref Info: Link coloring OFF on input line 21.
 
-(D:\Hasnain\Personal\dev\Simplified_Multiple_Impulse_Spacecraft_Rendezvous_Opti
+(d:/Hasnain\Personal\dev\Simplified_Multiple_Impulse_Spacecraft_Rendezvous_Opti
 mization\out\report_outline.out)
-(D:\Hasnain\Personal\dev\Simplified_Multiple_Impulse_Spacecraft_Rendezvous_Opti
+(d:/Hasnain\Personal\dev\Simplified_Multiple_Impulse_Spacecraft_Rendezvous_Opti
 mization\out\report_outline.out)
 \@outlinefile=\write3
 \openout3 = `report_outline.out'.
@@ -418,50 +422,45 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ]
 [5] [6] [7] [8]
 <outputs/weight_validation_fixed_sun_20261029_144240/report_successful_trajecto
-ries.pdf, id=259, 619.28214pt x 579.96777pt>
+ries.pdf, id=300, 619.28214pt x 579.96777pt>
 File: outputs/weight_validation_fixed_sun_20261029_144240/report_successful_tra
 jectories.pdf Graphic file (type pdf)
 <use outputs/weight_validation_fixed_sun_20261029_144240/report_successful_traj
 ectories.pdf>
 Package pdftex.def Info: outputs/weight_validation_fixed_sun_20261029_144240/re
-port_successful_trajectories.pdf  used on input line 551.
+port_successful_trajectories.pdf  used on input line 570.
 (pdftex.def)             Requested size: 469.77106pt x 439.94823pt.
 <outputs/weight_validation_fixed_sun_20261029_144240/report_validation.png, id=
-260, 722.7pt x 469.755pt>
+301, 722.7pt x 469.755pt>
 File: outputs/weight_validation_fixed_sun_20261029_144240/report_validation.png
  Graphic file (type png)
 <use outputs/weight_validation_fixed_sun_20261029_144240/report_validation.png>
 
 Package pdftex.def Info: outputs/weight_validation_fixed_sun_20261029_144240/re
-port_validation.png  used on input line 564.
+port_validation.png  used on input line 583.
 (pdftex.def)             Requested size: 469.75502pt x 305.3443pt.
 <outputs/weight_validation_fixed_sun_20261029_144240/report_success_history.png
-, id=264, 578.16pt x 397.485pt>
+, id=305, 578.16pt x 397.485pt>
 File: outputs/weight_validation_fixed_sun_20261029_144240/report_success_histor
 y.png Graphic file (type png)
 <use outputs/weight_validation_fixed_sun_20261029_144240/report_success_history
 .png>
 Package pdftex.def Info: outputs/weight_validation_fixed_sun_20261029_144240/re
-port_success_history.png  used on input line 590.
+port_success_history.png  used on input line 609.
 (pdftex.def)             Requested size: 422.77664pt x 290.65897pt.
  [9] [10 <./outputs/weight_validation_fixed_sun_20261029_144240/report_successf
 ul_trajectories.pdf>] [11 <./outputs/weight_validation_fixed_sun_20261029_14424
 0/report_validation.png>] [12 <./outputs/weight_validation_fixed_sun_20261029_1
-44240/report_success_history.png>] [13
+44240/report_success_history.png>] [13] [14
 
-] [14] [15
+] [15] [16] [17]
+[18
 
 ]
 (outputs/weight_validation_fixed_sun_20261029_144240/appendix_validation_data.t
-ex [16] [17
+ex [19] [20
 
-] [18] [19
-
-] [20
-
-] [21
-
-] [22
+] [21] [22
 
 ] [23
 
@@ -469,36 +468,42 @@ ex [16] [17
 
 ] [25
 
-]) [26
+] [26
+
+] [27
+
+] [28
+
+]) [29
 
 ]
-(D:\Hasnain\Personal\dev\Simplified_Multiple_Impulse_Spacecraft_Rendezvous_Opti
+(d:/Hasnain\Personal\dev\Simplified_Multiple_Impulse_Spacecraft_Rendezvous_Opti
 mization\out\report_outline.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `report_outline.out' has not changed.
-(rerunfilecheck)             Checksum: BBFF2229ED464AE640DE67673148DAC9;8972.
+(rerunfilecheck)             Checksum: 293B89AC718C3B1235E2A5C8D150C685;10146.
  ) 
 Here is how much of TeX's memory you used:
- 10946 strings out of 467871
- 168770 string characters out of 5420294
- 590250 words of memory out of 5000000
- 39593 multiletter control sequences out of 15000+600000
- 645345 words of font info for 82 fonts, out of 8000000 for 9000
+ 10997 strings out of 467871
+ 169759 string characters out of 5420294
+ 590536 words of memory out of 5000000
+ 39623 multiletter control sequences out of 15000+600000
+ 647598 words of font info for 93 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,10n,79p,565b,549s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,10n,79p,650b,492s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Hasnain\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ec
-bx1095.pk> <C:\Users\Hasnain\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/d
-pi600\ectt1095.pk> <C:\Users\Hasnain\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
-pen/ec/dpi600\tcrm1095.pk> <C:\Users\Hasnain\AppData\Local\MiKTeX\fonts/pk/ljfo
-ur/jknappen/ec/dpi600\ecti1095.pk> <C:\Users\Hasnain\AppData\Local\MiKTeX\fonts
-/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\Hasnain\AppData\Local\MiKT
-eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\Hasnain\AppData\Lo
-cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\Hasnain\Ap
-pData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\Ha
-snain\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1000.pk> <C:\
+tt1000.pk> <C:\Users\Hasnain\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/d
+pi600\ecbx1095.pk> <C:\Users\Hasnain\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
+pen/ec/dpi600\ectt1095.pk> <C:\Users\Hasnain\AppData\Local\MiKTeX\fonts/pk/ljfo
+ur/jknappen/ec/dpi600\tcrm1095.pk> <C:\Users\Hasnain\AppData\Local\MiKTeX\fonts
+/pk/ljfour/jknappen/ec/dpi600\ecti1095.pk> <C:\Users\Hasnain\AppData\Local\MiKT
+eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\Hasnain\AppData\Lo
+cal\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\Hasnain\Ap
+pData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\Ha
+snain\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\
 Users\Hasnain\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1000.
 pk> <C:\Users\Hasnain\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\e
 crm1200.pk> <C:\Users\Hasnain\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/
@@ -509,13 +514,15 @@ pe1/public/amsfonts/cm/cmmi10.pfb><D:/Hasnain/AppData/Local/Programs/MikTeX/fon
 ts/type1/public/amsfonts/cm/cmmi8.pfb><D:/Hasnain/AppData/Local/Programs/MikTeX
 /fonts/type1/public/amsfonts/cm/cmr10.pfb><D:/Hasnain/AppData/Local/Programs/Mi
 kTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><D:/Hasnain/AppData/Local/Programs
-/MikTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><D:/Hasnain/AppData/Local/Progr
-ams/MikTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/Hasnain/AppData/Local/
-Programs/MikTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on D:\Hasnain\Personal\dev\Simplified_Multiple_Impulse_Spacecraf
-t_Rendezvous_Optimization\out\report_outline.pdf (26 pages, 564234 bytes).
+/MikTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><D:/Hasnain/AppData/Local/Progr
+ams/MikTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><D:/Hasnain/AppData/Local/Pr
+ograms/MikTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/Hasnain/AppData/Loc
+al/Programs/MikTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><D:/Hasnain/AppData
+/Local/Programs/MikTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+Output written on d:/Hasnain\Personal\dev\Simplified_Multiple_Impulse_Spacecraf
+t_Rendezvous_Optimization\out\report_outline.pdf (29 pages, 624738 bytes).
 PDF statistics:
- 836 PDF objects out of 1000 (max. 8388607)
- 95 named destinations out of 1000 (max. 500000)
- 344 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 997 PDF objects out of 1000 (max. 8388607)
+ 111 named destinations out of 1000 (max. 500000)
+ 392 words of extra memory for PDF output out of 10000 (max. 10000000)
 

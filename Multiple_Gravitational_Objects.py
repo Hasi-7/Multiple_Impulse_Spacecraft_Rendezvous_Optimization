@@ -4,7 +4,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 import celestial_body_simulator as system
 
-MAX_BURN_DELTA_V = 1000.0  # Absolute magnitude of each signed burn, in m/s.
+MAX_BURN_DELTA_V = 10000.0  # Absolute magnitude of each signed burn, in m/s.
+DEFAULT_MISSION_DURATION_S = 10_800
+BURN_START_MARGIN_S = 30
+BURN_END_MARGIN_S = 60
 
 # System is defined with Sun at the origin, Earth, Moon and Jupiter as the significantly relevant gravitational bodies
     
@@ -183,14 +186,17 @@ def trajectory(c_state, t_state, t_span, burns, weights, body_solution, samples_
     ), cost(error(chaser_states[len(chaser_states)-1], t_final_state), weights, burns), target_loc_burn_n
 
 def rendezvous(c_state0, t_state0, num_burns, weights, t_span, body_solution):
-    bounds = [(-MAX_BURN_DELTA_V, MAX_BURN_DELTA_V), (t_span[0] + 60, t_span[1] - 60)] * num_burns
+    bounds = [
+        (-MAX_BURN_DELTA_V, MAX_BURN_DELTA_V),
+        (t_span[0] + BURN_START_MARGIN_S, t_span[1] - BURN_END_MARGIN_S),
+    ] * num_burns
     t_eval = np.linspace(t_span[0], t_span[1], 5000)
     t_sol = solve_ivp(n_body_ode, t_span, t_state0, args=(body_solution,), t_eval=t_eval, dense_output=True, method='DOP853', rtol=1e-6)
     result = differential_evolution(
         score, 
         bounds=bounds,
         args=(c_state0, t_sol, t_span, weights, body_solution),
-        rng=np.random.default_rng(42))
+        rng=np.random.default_rng(123))
 
     return result.x, result.fun
 
@@ -310,7 +316,8 @@ def main(weights):
 
     while True:
         try:
-            final_time = float(input("Enter the mission duration in seconds: "))
+            duration_input = input(f"Enter the mission duration in seconds [{DEFAULT_MISSION_DURATION_S}]: ")
+            final_time = float(duration_input.strip() or DEFAULT_MISSION_DURATION_S)
             if np.isfinite(final_time) and final_time > 120:
                 break
         except ValueError:

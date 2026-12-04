@@ -16,7 +16,7 @@ LABELS = {
     "inclined_target_20deg": "Target orbit inclined by 20 degrees",
 }
 WEIGHTS = {"best_overall": "Overall", "best_coarse": "First 1000",
-           "best_position": "Position", "best_velocity": "Velocity"}
+           "best_position": "Position-prioritized", "best_velocity": "Velocity-prioritized"}
 
 
 def number(value, places=3):

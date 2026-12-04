@@ -63,7 +63,8 @@ def validate_burns(burns, duration):
     if not np.all(np.isfinite(burns)):
         raise ValueError("Optimizer returned nonfinite burns.")
     times = burns[:, 1]
-    if (np.any(times < 60) or np.any(times > duration - 60)
+    if (np.any(times < model.BURN_START_MARGIN_S)
+            or np.any(times > duration - model.BURN_END_MARGIN_S)
             or np.any(np.diff(times) <= 0) or np.any(np.abs(burns[:, 0]) > model.MAX_BURN_DELTA_V)):
         raise ValueError("Optimizer returned out-of-bounds or unordered burns.")
 
@@ -198,7 +199,8 @@ def positive_int(value):
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--epoch", default=system.DEFAULT_EPOCH)
-    parser.add_argument("--duration", type=positive_float, default=3600.0, help="Seconds, greater than 120 (default: 3600)")
+    parser.add_argument("--duration", type=positive_float, default=model.DEFAULT_MISSION_DURATION_S,
+                        help="Seconds, greater than 120 (default: %(default)s)")
     parser.add_argument("--burns", type=positive_int, default=2)
     parser.add_argument("--samples", type=positive_int, default=1000, help="Samples per trajectory segment")
     parser.add_argument("--position-scale", type=positive_float, default=DEFAULT_REFERENCES[0], help="Fixed comparison scale in metres")

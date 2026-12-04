@@ -63,11 +63,12 @@ class WeightSweepTests(unittest.TestCase):
                 dict(status="ok", comparison_score=5)]
         self.assertIs(sweep.select_best(rows), rows[-1])
         self.assertIsNone(sweep.select_best(rows[:2]))
-        for burns in (np.array([[1, 400], [2, 300]]), np.array([[1000.001, 300]]),
-                      np.array([[np.nan, 300]])):
+        max_burn = sweep.model.MAX_BURN_DELTA_V
+        for burns in (np.array([[1, 400], [2, 300]]), np.array([[max_burn + 0.001, 300]]),
+                      np.array([[np.nan, 300]]), np.array([[1, 29.999]]), np.array([[1, 540.001]])):
             with self.assertRaises(ValueError):
                 sweep.validate_burns(burns, 600)
-        sweep.validate_burns(np.array([[1000., 100.], [-1000., 300.]]), 600)
+        sweep.validate_burns(np.array([[max_burn, 30.], [-max_burn, 540.]]), 600)
 
     def test_dry_run_makes_no_network_or_optimizer_calls(self):
         with patch("builtins.print"), patch.object(sweep.system, "get_initial_states") as get, \
